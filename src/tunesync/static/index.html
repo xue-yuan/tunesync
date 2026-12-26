@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tunesync</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c5cff'/><path d='M12 22.5a3 3 0 1 1-2-2.83V9l11-2v12.5a3 3 0 1 1-2-2.83V10.4l-7 1.27z' fill='white'/></svg>">
+  <link rel="stylesheet" href="/static/app.css">
+  <script type="module" src="/static/js/main.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>tunesync</span>
+    </div>
+    <nav class="nav">
+      <a href="#search" data-view="search"><span class="icon icon-search"></span>搜尋</a>
+      <a href="#queue" data-view="queue"><span class="icon icon-queue"></span>下載佇列<span class="badge" id="queue-badge" hidden></span></a>
+      <a href="#library" data-view="library"><span class="icon icon-library"></span>下載紀錄</a>
+      <a href="#sync" data-view="sync"><span class="icon icon-sync"></span>Spotify 同步<span class="badge" id="sync-badge" hidden></span></a>
+      <a href="#settings" data-view="settings"><span class="icon icon-settings"></span>設定</a>
+    </nav>
+    <div class="session" id="session"></div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <form class="omnibox" id="omnibox" autocomplete="off">
+        <span class="icon icon-search"></span>
+        <input id="omnibox-input" type="text" placeholder="搜尋 Apple Music，或貼上連結排入下載" spellcheck="false">
+        <kbd>/</kbd>
+      </form>
+    </header>
+    <main id="view"></main>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>
